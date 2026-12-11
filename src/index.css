@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Change these to redesign the whole app's palette */
+  --color-base: #09090b;
+  --color-panel: #111114;
+  --color-line: #27272a;
+  --color-accent: #a3e635; /* Acid lime — try #22d3ee (cyan) or #facc15 (yellow) */
+}
+
+body {
+  background-color: var(--color-base);
+  color: #f4f4f5;
+  font-family: var(--font-sans);
+}
+
+/* Subtle tactical dot grid */
+.bg-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Cursor-tracked inner glow for GlowCard */
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-accent) 18%, transparent),
+    transparent 65%
+  );
+}
+
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+@media (pointer: fine) {
+  body, button, a { cursor: none !important; }
+}
+
+/* Brief chromatic + slice glitch burst on block hover */
+@keyframes block-glitch {
+  0% {
+    transform: translate(0, 0) skewX(0deg);
+    box-shadow: 0 0 0 transparent;
+  }
+  20% {
+    transform: translate(-3px, 1px) skewX(-2deg);
+    box-shadow: 3px 0 0 rgba(34, 211, 238, 0.55), -3px 0 0 rgba(244, 63, 94, 0.55);
+  }
+  45% {
+    transform: translate(3px, -1px) skewX(1.5deg);
+    box-shadow: -2px 0 0 rgba(163, 230, 53, 0.6), 2px 0 0 rgba(244, 63, 94, 0.45);
+  }
+  70% {
+    transform: translate(-1.5px, 0) skewX(-0.8deg);
+    box-shadow: 2px 0 0 rgba(34, 211, 238, 0.35);
+  }
+  100% {
+    transform: translate(0, 0) skewX(0deg);
+    box-shadow: 0 0 0 transparent;
+  }
+}
+
+.glitch-active {
+  animation: block-glitch 0.28s steps(2, end);
+}
+
+/* Horizontal signal-bar sweep across a hovered block */
+@keyframes scan-sweep {
+  0% {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      color-mix(in srgb, var(--color-accent) 28%, transparent) 50%,
+      transparent 100%
+    );
+    transform: translateY(-100%);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+.glitch-scan {
+  animation: scan-sweep 0.35s ease-out forwards;
+}
+
+/* Subtle global CRT scanline texture */
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.06;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.4) 0px,
+    rgba(255, 255, 255, 0.4) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
